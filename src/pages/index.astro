@@ -30,6 +30,7 @@ const emailAdmin = "Admin@ZooWorldpcb.com";
       <nav class="hidden md:flex items-center space-x-1">
         <a href="#visit" class="text-sm font-medium text-body px-3 py-1.5 rounded-full hover:text-ink hover:bg-canvas-soft-2 transition-colors">Visit</a>
         <a href="#experiences" class="text-sm font-medium text-body px-3 py-1.5 rounded-full hover:text-ink hover:bg-canvas-soft-2 transition-colors">Experiences</a>
+        <a href="#explore" class="text-sm font-medium text-body px-3 py-1.5 rounded-full hover:text-ink hover:bg-canvas-soft-2 transition-colors">Explore More</a>
         <a href="#news" class="text-sm font-medium text-body px-3 py-1.5 rounded-full hover:text-ink hover:bg-canvas-soft-2 transition-colors">News</a>
         <a href="#events" class="text-sm font-medium text-body px-3 py-1.5 rounded-full hover:text-ink hover:bg-canvas-soft-2 transition-colors">Parties & Groups</a>
         <a href="#plan" class="text-sm font-medium text-body px-3 py-1.5 rounded-full hover:text-ink hover:bg-canvas-soft-2 transition-colors">Plan Your Trip</a>
@@ -81,6 +82,7 @@ const emailAdmin = "Admin@ZooWorldpcb.com";
     <nav class="flex flex-col space-y-4 text-lg font-medium text-ink">
       <a href="#visit" onclick="closeMobileMenu()" class="border-b border-hairline py-3">Visit Details</a>
       <a href="#experiences" onclick="closeMobileMenu()" class="border-b border-hairline py-3">Animal Experiences</a>
+      <a href="#explore" onclick="closeMobileMenu()" class="border-b border-hairline py-3">Explore More</a>
       <a href="#news" onclick="closeMobileMenu()" class="border-b border-hairline py-3">Latest News</a>
       <a href="#events" onclick="closeMobileMenu()" class="border-b border-hairline py-3">Parties & Groups</a>
       <a href="#plan" onclick="closeMobileMenu()" class="border-b border-hairline py-3">Plan Your Trip</a>
@@ -393,6 +395,100 @@ const emailAdmin = "Admin@ZooWorldpcb.com";
             </div>
             <a href="https://pos.zooworldpcb.com/zooworldpcb/checkout/default/addtocart/add/22" class="htpos-action-cart-22 w-full h-9 bg-canvas-soft-2 hover:bg-hairline text-ink text-xs font-semibold rounded-pill transition-colors mt-2 flex items-center justify-center">
               Add to booking
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Explore More Section (#explore) -->
+  <section id="explore" class="w-full py-16 bg-canvas-soft border-b border-hairline px-4 md:px-6">
+    <div class="max-w-[1400px] mx-auto space-y-10">
+      
+      <!-- Section Title -->
+      <div class="text-left border-b border-hairline pb-6 space-y-2">
+        <span class="text-xs font-mono uppercase tracking-wider text-cyan-deep block font-semibold">Explore More</span>
+        <h2 class="display-lg text-ink font-bold text-3xl tracking-tight font-sans">More fun around the park.</h2>
+      </div>
+
+      <!-- Explore Grid (4 columns) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Item 1: Budgie Aviary -->
+        <div class="bg-canvas border border-hairline rounded-lg overflow-hidden shadow-level-2 flex flex-col justify-between group">
+          <div class="relative overflow-hidden aspect-[16/10] bg-canvas-soft-2">
+            <img src="/images/aviary.jpg" alt="Budgie Aviary" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute top-3 left-3 bg-success/20 text-success border border-success/30 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold tracking-wider">FREE W/ ADMISSION</div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <h3 class="text-base font-bold text-ink tracking-tight">Budgie Aviary</h3>
+              <p class="text-xs text-body leading-relaxed">
+                Step inside our free-flight aviary home to over 350 friendly budgerigars. Grab a Budgie stick and feed them right from your hand!
+              </p>
+            </div>
+            <a href="https://pos.zooworldpcb.com/zooworldpcb/checkout/default/products?id=0" class="w-full h-9 bg-canvas-soft-2 hover:bg-hairline text-ink text-xs font-semibold rounded-pill transition-colors mt-2 flex items-center justify-center">
+              Budgie Combo Feed ($6)
+            </a>
+          </div>
+        </div>
+
+        <!-- Item 2: Gem Mining -->
+        <div class="bg-canvas border border-hairline rounded-lg overflow-hidden shadow-level-2 flex flex-col justify-between group">
+          <div class="relative overflow-hidden aspect-[16/10] bg-canvas-soft-2">
+            <img src="/images/gem_mining.jpg" alt="Gem Mining" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute top-3 left-3 bg-canvas/90 backdrop-blur-sm border border-hairline px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold tracking-wider text-ink">Bags from $8</div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <h3 class="text-base font-bold text-ink tracking-tight">Gem Mining at the Zoo</h3>
+              <p class="text-xs text-body leading-relaxed">
+                Pan for real gemstones, shark teeth, crystals, and fossils at our Wild West sluice. Best of all, everything you find is yours to keep!
+              </p>
+            </div>
+            <a href="https://pos.zooworldpcb.com/zooworldpcb/checkout/default/products?id=0" class="w-full h-9 bg-canvas-soft-2 hover:bg-hairline text-ink text-xs font-semibold rounded-pill transition-colors mt-2 flex items-center justify-center">
+              Explore Store
+            </a>
+          </div>
+        </div>
+
+        <!-- Item 3: Friendly Farmyard -->
+        <div class="bg-canvas border border-hairline rounded-lg overflow-hidden shadow-level-2 flex flex-col justify-between group">
+          <div class="relative overflow-hidden aspect-[16/10] bg-canvas-soft-2">
+            <img src="/images/framyard.jpg" alt="Friendly Farmyard" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute top-3 left-3 bg-success/20 text-success border border-success/30 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold tracking-wider">FREE W/ ADMISSION</div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <h3 class="text-base font-bold text-ink tracking-tight">Friendly Farmyard</h3>
+              <p class="text-xs text-body leading-relaxed">
+                Feed and pet African pygmy goats, sheep, mini-cows, llamas, and axis deer. Known as one of the best petting zoo yards in Florida.
+              </p>
+            </div>
+            <a href="https://pos.zooworldpcb.com/zooworldpcb/checkout/default/products?id=0" class="w-full h-9 bg-canvas-soft-2 hover:bg-hairline text-ink text-xs font-semibold rounded-pill transition-colors mt-2 flex items-center justify-center">
+              View Admissions
+            </a>
+          </div>
+        </div>
+
+        <!-- Item 4: Allaphattah Swamp -->
+        <div class="bg-canvas border border-hairline rounded-lg overflow-hidden shadow-level-2 flex flex-col justify-between group">
+          <div class="relative overflow-hidden aspect-[16/10] bg-canvas-soft-2">
+            <img src="/images/alligator.jpg" alt="Allaphattah Swamp" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute top-3 left-3 bg-success/20 text-success border border-success/30 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold tracking-wider">FREE W/ ADMISSION</div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <h3 class="text-base font-bold text-ink tracking-tight">Allaphattah Swamp</h3>
+              <p class="text-xs text-body leading-relaxed">
+                Cross our swamp boardwalk and come face-to-face with over 85 resident alligators in a lush, natural conservatory wetland.
+              </p>
+            </div>
+            <a href="https://pos.zooworldpcb.com/zooworldpcb/checkout/default/addtocart/add/23" class="htpos-action-cart-23 w-full h-9 bg-canvas-soft-2 hover:bg-hairline text-ink text-xs font-semibold rounded-pill transition-colors mt-2 flex items-center justify-center">
+              Feed Alligators ($10)
             </a>
           </div>
         </div>
@@ -888,6 +984,7 @@ const emailAdmin = "Admin@ZooWorldpcb.com";
         <div class="flex flex-col space-y-2 text-xs text-mute">
           <a href="#visit" class="hover:text-on-primary hover:underline transition-colors">Admission Fees</a>
           <a href="#experiences" class="hover:text-on-primary hover:underline transition-colors">Animal Encounters</a>
+          <a href="#explore" class="hover:text-on-primary hover:underline transition-colors">Park Attractions</a>
           <a href="#news" class="hover:text-on-primary hover:underline transition-colors">Latest News</a>
           <a href="#events" class="hover:text-on-primary hover:underline transition-colors">Event & Party Rentals</a>
           <a href="#plan" class="hover:text-on-primary hover:underline transition-colors">Directions & Map Info</a>
