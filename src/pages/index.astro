@@ -1,11 +1,1015 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
+import TicketModal from '../components/TicketModal.astro';
+import PrivacyModal from '../components/PrivacyModal.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+// ZooWorld details
+const address = "9008 Front Beach Rd, Panama City Beach, FL 32407";
+const phoneNumber = "(850) 818-3823";
+const emailGroups = "Groups@ZooWorldpcb.com";
+const emailEncounters = "Education@ZooWorldpcb.com";
+const emailParties = "GuestExperience@ZooWorldpcb.com";
+const emailAdmin = "Admin@ZooWorldpcb.com";
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="ZooWorld PCB | Interactive Zoo & Animal Encounters" description="Cuddle sloths, hug baby kangaroos, snuggle lemurs, and feed giraffes at ZooWorld PCB in Panama City Beach, FL. A 5-acre interactive family zoo. Book tickets today!">
+  
+  <!-- Navigation Header (nav-bar style from DESIGN.md) -->
+  <header class="sticky top-0 z-40 w-full h-16 bg-canvas/95 backdrop-blur-md border-b border-hairline transition-colors">
+    <div class="max-w-[1400px] h-full mx-auto px-4 md:px-6 flex items-center justify-between">
+      
+      <!-- Logo (Geometric sans typography) -->
+      <a href="#" class="flex items-center space-x-2 text-ink hover:opacity-90 transition-opacity">
+        <img src="/images/zooworld_logo.png" alt="ZooWorld PCB Logo" class="h-12 sm:h-14 w-auto object-contain" />
+        <span class="font-mono text-xl font-bold tracking-tight text-ink flex items-center">
+          ZooWorld<span class="text-xs font-mono uppercase bg-warning-soft text-warning-deep px-1.5 py-0.5 rounded ml-1 tracking-widest font-semibold">pcb</span>
+        </span>
+      </a>
+
+      <!-- Desktop Links (nav-link style) -->
+      <nav class="hidden md:flex items-center space-x-1">
+        <a href="#visit" class="text-sm font-medium text-body px-3 py-1.5 rounded-full hover:text-ink hover:bg-canvas-soft-2 transition-colors">Visit</a>
+        <a href="#experiences" class="text-sm font-medium text-body px-3 py-1.5 rounded-full hover:text-ink hover:bg-canvas-soft-2 transition-colors">Experiences</a>
+        <a href="#news" class="text-sm font-medium text-body px-3 py-1.5 rounded-full hover:text-ink hover:bg-canvas-soft-2 transition-colors">News</a>
+        <a href="#events" class="text-sm font-medium text-body px-3 py-1.5 rounded-full hover:text-ink hover:bg-canvas-soft-2 transition-colors">Parties & Groups</a>
+        <a href="#plan" class="text-sm font-medium text-body px-3 py-1.5 rounded-full hover:text-ink hover:bg-canvas-soft-2 transition-colors">Plan Your Trip</a>
+        <a href="#contact" class="text-sm font-medium text-body px-3 py-1.5 rounded-full hover:text-ink hover:bg-canvas-soft-2 transition-colors">Contact</a>
+      </nav>
+
+      <!-- CTA Cluster -->
+      <div class="flex items-center space-x-3">
+        <!-- Phone number - clickable & consistent -->
+        <a href={`tel:+18508183823`} class="hidden lg:flex items-center space-x-1 text-xs font-mono text-body hover:text-ink hover:underline">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+          <span>{phoneNumber}</span>
+        </a>
+
+        <!-- Dark Mode Toggle Button -->
+        <button id="dark-mode-toggle" class="p-2 text-body hover:text-ink rounded-full hover:bg-canvas-soft-2 transition-colors cursor-pointer" aria-label="Toggle theme">
+          <svg id="theme-sun-icon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="theme-moon-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a href="https://pos.zooworldpcb.com/zooworldpcb/checkout/default/products?id=0" class="htpos-action-category-0-default h-9 px-4 bg-primary text-on-primary hover:bg-primary/95 text-xs font-semibold rounded-pill shadow-sm transition-transform duration-200 hover:scale-[1.02] flex items-center justify-center">
+          Buy Tickets
+        </a>
+        <!-- Mobile hamburger menu trigger -->
+        <button id="mobile-menu-trigger" class="p-2 text-body hover:text-ink rounded border border-hairline md:hidden hover:bg-canvas-soft transition-colors" aria-label="Toggle menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Mobile Menu Drawer -->
+  <div id="mobile-menu" class="fixed inset-0 z-30 hidden bg-canvas flex flex-col pt-20 px-6 transition-all duration-300 transform translate-x-full">
+    <nav class="flex flex-col space-y-4 text-lg font-medium text-ink">
+      <a href="#visit" onclick="closeMobileMenu()" class="border-b border-hairline py-3">Visit Details</a>
+      <a href="#experiences" onclick="closeMobileMenu()" class="border-b border-hairline py-3">Animal Experiences</a>
+      <a href="#news" onclick="closeMobileMenu()" class="border-b border-hairline py-3">Latest News</a>
+      <a href="#events" onclick="closeMobileMenu()" class="border-b border-hairline py-3">Parties & Groups</a>
+      <a href="#plan" onclick="closeMobileMenu()" class="border-b border-hairline py-3">Plan Your Trip</a>
+      <a href="#contact" onclick="closeMobileMenu()" class="border-b border-hairline py-3">Contact Us</a>
+    </nav>
+    <div class="mt-8 space-y-4">
+      <a href="https://pos.zooworldpcb.com/zooworldpcb/checkout/default/products?id=0" onclick="closeMobileMenu();" class="htpos-action-category-0-default w-full h-12 bg-primary text-on-primary hover:bg-primary/95 text-sm font-semibold rounded-pill shadow-sm flex items-center justify-center">
+        Buy Tickets
+      </a>
+      <a href={`tel:+18508183823`} class="w-full h-12 border border-hairline text-ink flex items-center justify-center space-x-2 text-sm font-semibold rounded-pill hover:bg-canvas-soft">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+        <span>Call (850) 818-3823</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Hero Section with Tropical Mesh Gradient (hero-band style) -->
+  <section class="relative w-full overflow-hidden bg-mesh-gradient border-b border-hairline py-16 md:py-28 px-4 md:px-6">
+    
+    <!-- Background Looping Video Overlay -->
+    <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover z-0 opacity-80 dark:opacity-35 pointer-events-none" poster="https://cdn.prod.website-files.com/6740f9ef74a952071eb6a3d7/67412f2b5b0da002710bb213_40%20second_1-poster-00001.jpg">
+      <source src="https://cdn.prod.website-files.com/6740f9ef74a952071eb6a3d7/67412f2b5b0da002710bb213_40%20second_1-transcode.mp4" type="video/mp4" />
+      <source src="https://cdn.prod.website-files.com/6740f9ef74a952071eb6a3d7/67412f2b5b0da002710bb213_40%20second_1-transcode.webm" type="video/webm" />
+    </video>
+
+    <div class="relative z-10 max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      
+      <!-- Hero Copy -->
+      <div class="lg:col-span-7 space-y-6 text-left">
+        <!-- Badge announcement -->
+        <div class="inline-flex items-center space-x-2 px-3 py-1 bg-canvas border border-hairline rounded-full shadow-sm">
+          <span class="w-2.5 h-2.5 bg-cyan rounded-full animate-ping"></span>
+          <span class="text-xs font-medium text-body">Now Booking Fall Encounters</span>
+        </div>
+        
+        <h1 class="display-xl text-ink font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-[0.95] tracking-tight">
+          Cuddle a sloth.<br />Feed a giraffe.<br />Make wild memories.
+        </h1>
+        
+        <p class="text-base sm:text-lg text-body max-w-xl leading-relaxed">
+          ZooWorld is an interactive 5-acre zoological park in Panama City Beach, FL. Get up close and personal with over 200 animals in our hands-on wildlife exhibits.
+        </p>
+
+        <!-- CTA buttons -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center space-y-3 sm:space-y-0 sm:space-x-4 pt-2">
+          <a href="https://pos.zooworldpcb.com/zooworldpcb/checkout/default/products?id=0" class="htpos-action-category-0-default h-12 px-8 bg-primary text-on-primary hover:bg-primary/95 text-sm font-semibold rounded-pill shadow-level-3 transition-transform duration-200 hover:scale-[1.02] flex items-center justify-center space-x-2">
+            <span>Book Your Tickets</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+          </a>
+          <a href="#experiences" class="h-12 px-8 bg-canvas text-ink border border-hairline hover:bg-canvas-soft-2 text-sm font-semibold rounded-pill shadow-level-2 transition-transform duration-200 hover:scale-[1.02] flex items-center justify-center">
+            Explore Encounters
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Visual and Info Card -->
+      <div class="lg:col-span-5 flex flex-col space-y-6">
+        
+        <!-- Live Hours Floating Card (Visible without scrolling) -->
+        <div class="bg-canvas border border-hairline rounded-lg shadow-level-4 p-6 space-y-4 animate-float relative z-10">
+          <div class="flex items-center justify-between border-b border-hairline pb-3">
+            <span class="text-xs font-mono uppercase text-mute tracking-wider">Today's Park Hours</span>
+            <span class="px-2 py-0.5 bg-link-bg-soft text-link rounded font-mono text-[10px] font-semibold">Open Daily</span>
+          </div>
+          
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <span class="text-[10px] font-mono uppercase text-mute block">Open / Close</span>
+              <span class="text-xl font-bold text-ink tracking-tight font-sans">9:30 AM <span class="text-xs text-mute font-normal">to</span> 5:00 PM</span>
+            </div>
+            <div>
+              <span class="text-[10px] font-mono uppercase text-mute block">Last Admission</span>
+              <span class="text-xl font-bold text-warning-deep tracking-tight font-sans">4:00 PM</span>
+            </div>
+          </div>
+          
+          <div class="border-t border-hairline pt-3 flex items-center space-x-2 text-xs text-body leading-tight">
+            <svg class="w-4 h-4 text-warning-deep flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+            <a href={`https://maps.google.com/?q=${encodeURIComponent(address)}`} target="_blank" rel="noopener noreferrer" class="hover:underline">
+              {address}
+            </a>
+          </div>
+        </div>
+
+        <!-- Secondary visual (Interactive animal snippet) -->
+        <div class="bg-primary/95 text-on-primary border border-primary rounded-lg p-5 shadow-level-3 space-y-2 relative overflow-hidden">
+          <!-- Background accent glow -->
+          <div class="absolute -right-12 -bottom-12 w-32 h-32 bg-cyan/15 rounded-full filter blur-xl"></div>
+          <span class="text-[9px] font-mono uppercase tracking-wider text-cyan block font-semibold">Park Highlight</span>
+          <h3 class="text-base font-semibold leading-snug">Meet the Alligators</h3>
+          <p class="text-xs text-mute leading-relaxed max-w-sm">
+            Experience alligator feeding in the <strong>Allapattah Swamp</strong>. Home to 85 alligators and interactive safety bridges!
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Visitor Details section (#visit) -->
+  <section id="visit" class="w-full py-16 bg-canvas border-b border-hairline px-4 md:px-6">
+    <div class="max-w-[1400px] mx-auto space-y-12">
+      
+      <!-- Heading -->
+      <div class="text-center max-w-2xl mx-auto space-y-3">
+        <span class="text-xs font-mono uppercase tracking-wider text-mute block">General Admission</span>
+        <h2 class="display-lg text-ink font-bold text-3xl tracking-tight">Simple pricing, boundless adventures.</h2>
+        <p class="text-sm text-body">Buy general admission tickets online and skip the line at the front gate. Ages 2 and under enter free!</p>
+      </div>
+
+      <!-- Pricing cards grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+        
+        <!-- Kids -->
+        <div class="bg-canvas-soft border border-hairline rounded-lg shadow-level-2 p-6 flex flex-col justify-between space-y-6">
+          <div class="space-y-3">
+            <span class="text-xs font-mono uppercase text-mute tracking-wider block">Child Ticket</span>
+            <div class="flex items-baseline space-x-1">
+              <span class="text-3xl font-bold text-ink font-mono">$19.95</span>
+              <span class="text-xs text-mute font-mono">/ admission</span>
+            </div>
+            <p class="text-xs text-body">Valid for children ages 2 to 12. Children must be accompanied by an adult. Toddlers under 2 enter free.</p>
+          </div>
+          <a href="https://pos.zooworldpcb.com/zooworldpcb/checkout/default/products?id=0" class="htpos-action-category-0-default w-full h-10 border border-hairline text-ink hover:bg-canvas-soft-2 text-xs font-semibold rounded-pill transition-transform duration-150 hover:scale-[1.01] flex items-center justify-center">
+            Select Kids Ticket
+          </a>
+        </div>
+
+        <!-- Adults (Featured color) -->
+        <div class="bg-primary text-on-primary border border-primary rounded-lg shadow-level-4 p-6 flex flex-col justify-between space-y-6 relative overflow-hidden">
+          <div class="absolute right-3 top-3 px-2 py-0.5 bg-cyan text-primary rounded font-mono text-[9px] font-semibold tracking-wider">POPULAR</div>
+          <div class="space-y-3">
+            <span class="text-xs font-mono uppercase text-cyan tracking-wider block">Adult Ticket</span>
+            <div class="flex items-baseline space-x-1">
+              <span class="text-4xl font-bold text-on-primary font-mono">$25.95</span>
+              <span class="text-xs text-mute font-mono">/ admission</span>
+            </div>
+            <p class="text-xs text-mute">Valid for ages 13 to 64. Enjoy unlimited day access to all aviaries, alligator feeding viewing decks, and lions habitat.</p>
+          </div>
+          <a href="https://pos.zooworldpcb.com/zooworldpcb/checkout/default/products?id=0" class="htpos-action-category-0-default w-full h-10 bg-canvas text-ink hover:bg-canvas-soft-2 text-xs font-semibold rounded-pill transition-transform duration-150 hover:scale-[1.01] flex items-center justify-center">
+            Select Adult Ticket
+          </a>
+        </div>
+
+        <!-- Seniors -->
+        <div class="bg-canvas-soft border border-hairline rounded-lg shadow-level-2 p-6 flex flex-col justify-between space-y-6">
+          <div class="space-y-3">
+            <span class="text-xs font-mono uppercase text-mute tracking-wider block">Senior Ticket</span>
+            <div class="flex items-baseline space-x-1">
+              <span class="text-3xl font-bold text-ink font-mono">$22.95</span>
+              <span class="text-xs text-mute font-mono">/ admission</span>
+            </div>
+            <p class="text-xs text-body">Valid for adults ages 65 and older. Valid ID required at time of park entrance verification.</p>
+          </div>
+          <a href="https://pos.zooworldpcb.com/zooworldpcb/checkout/default/products?id=0" class="htpos-action-category-0-default w-full h-10 border border-hairline text-ink hover:bg-canvas-soft-2 text-xs font-semibold rounded-pill transition-transform duration-150 hover:scale-[1.01] flex items-center justify-center">
+            Select Senior Ticket
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Experiences Grid (#experiences) -->
+  <section id="experiences" class="w-full py-16 bg-canvas-soft border-b border-hairline px-4 md:px-6">
+    <div class="max-w-[1400px] mx-auto space-y-12">
+      
+      <!-- Heading -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-hairline pb-6">
+        <div class="space-y-2">
+          <span class="text-xs font-mono uppercase tracking-wider text-mute block font-semibold text-warning-deep">Interactive Adventures</span>
+          <h2 class="display-lg text-ink font-bold text-3xl tracking-tight">Get WILD at the zoo!</h2>
+          <p class="text-sm text-body max-w-xl">Get up close and personal with your favorite animals! Choose from our visual encounters and specialized activities, guided by our wildlife curators.</p>
+        </div>
+        <a href="https://pos.zooworldpcb.com/zooworldpcb/checkout/default/products?id=0" class="htpos-action-category-0-default h-11 bg-primary text-on-primary hover:bg-primary/95 text-xs font-semibold px-6 rounded-pill shadow-sm transition-transform duration-150 hover:scale-[1.02] self-start md:self-auto flex items-center justify-center space-x-1">
+          <span>Book Encounter</span>
+        </a>
+      </div>
+
+      <!-- Experience Cards Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Experience 1: Sloth -->
+        <div class="bg-canvas border border-hairline rounded-lg overflow-hidden shadow-level-2 flex flex-col justify-between group">
+          <div class="relative overflow-hidden aspect-[16/10] bg-canvas-soft-2">
+            <img src="/images/sloth.JPEG" alt="Pet a Sloth" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute top-3 left-3 bg-canvas/90 backdrop-blur-sm border border-hairline px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold tracking-wider text-ink">$45 / person</div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <h3 class="text-lg font-bold text-ink tracking-tight flex items-center justify-between">
+                <span>Pet a Sloth</span>
+                <span class="text-xs font-mono text-mute font-normal">Ages 8+</span>
+              </h3>
+              <p class="text-xs text-body leading-relaxed">
+                Step inside our custom tree canopy habitat, pet, and feed fresh berries to our resident two-toed sloths.
+              </p>
+            </div>
+            <a href="https://pos.zooworldpcb.com/zooworldpcb/checkout/default/addtocart/add/26" class="htpos-action-cart-26 w-full h-9 bg-canvas-soft-2 hover:bg-hairline text-ink text-xs font-semibold rounded-pill transition-colors mt-2 flex items-center justify-center">
+              Add to booking
+            </a>
+          </div>
+        </div>
+
+        <!-- Experience 2: Crow Painting -->
+        <div class="bg-canvas border border-hairline rounded-lg overflow-hidden shadow-level-2 flex flex-col justify-between group">
+          <div class="relative overflow-hidden aspect-[16/10] bg-canvas-soft-2">
+            <img src="/images/paint_a_crow.jpg" alt="Paint with a Crow" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute top-3 left-3 bg-canvas/90 backdrop-blur-sm border border-hairline px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold tracking-wider text-ink">$25 / painting</div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <h3 class="text-lg font-bold text-ink tracking-tight flex items-center justify-between">
+                <span>Paint with a Crow</span>
+                <span class="text-xs font-mono text-mute font-normal">All Ages</span>
+              </h3>
+              <p class="text-xs text-body leading-relaxed">
+                Unleash your inner artist alongside our talented resident crows who will paint a custom masterpiece for you to take home!
+              </p>
+            </div>
+            <a href="https://pos.zooworldpcb.com/zooworldpcb/checkout/default/addtocart/add/12" class="htpos-action-cart-12 w-full h-9 bg-canvas-soft-2 hover:bg-hairline text-ink text-xs font-semibold rounded-pill transition-colors mt-2 flex items-center justify-center">
+              Add to booking
+            </a>
+          </div>
+        </div>
+
+        <!-- Experience 3: Giraffe -->
+        <div class="bg-canvas border border-hairline rounded-lg overflow-hidden shadow-level-2 flex flex-col justify-between group">
+          <div class="relative overflow-hidden aspect-[16/10] bg-canvas-soft-2">
+            <img src="/images/girrafe.jpg" alt="Feed a Giraffe" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute top-3 left-3 bg-success/20 text-success border border-success/30 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold tracking-wider">FREE W/ ADMISSION</div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <h3 class="text-lg font-bold text-ink tracking-tight flex items-center justify-between">
+                <span>Feed a Giraffe</span>
+                <span class="text-xs font-mono text-mute font-normal">All Ages</span>
+              </h3>
+              <p class="text-xs text-body leading-relaxed">
+                Hand feed lettuce directly to our gentle towering giraffes from our elevated feeding platform. Included in General Admission.
+              </p>
+            </div>
+            <a href="#visit" class="w-full h-9 bg-canvas-soft-2 hover:bg-hairline text-ink text-xs font-semibold rounded-pill transition-colors mt-2 flex items-center justify-center">
+              View prices
+            </a>
+          </div>
+        </div>
+
+        <!-- Experience 4: Capybara -->
+        <div class="bg-canvas border border-hairline rounded-lg overflow-hidden shadow-level-2 flex flex-col justify-between group">
+          <div class="relative overflow-hidden aspect-[16/10] bg-canvas-soft-2">
+            <img src="/images/capybara.avif" alt="Meet a Capybara" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute top-3 left-3 bg-canvas/90 backdrop-blur-sm border border-hairline px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold tracking-wider text-ink">$45 / person</div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <h3 class="text-lg font-bold text-ink tracking-tight flex items-center justify-between">
+                <span>Meet a Capybara</span>
+                <span class="text-xs font-mono text-mute font-normal">All Ages</span>
+              </h3>
+              <p class="text-xs text-body leading-relaxed">
+                Interact with the world's largest, most peaceful rodents. Spend time grooming and scratching our friendly capybaras.
+              </p>
+            </div>
+            <a href="https://pos.zooworldpcb.com/zooworldpcb/checkout/default/addtocart/add/27" class="htpos-action-cart-27 w-full h-9 bg-canvas-soft-2 hover:bg-hairline text-ink text-xs font-semibold rounded-pill transition-colors mt-2 flex items-center justify-center">
+              Add to booking
+            </a>
+          </div>
+        </div>
+
+        <!-- Experience 5: Alligators -->
+        <div class="bg-canvas border border-hairline rounded-lg overflow-hidden shadow-level-2 flex flex-col justify-between group">
+          <div class="relative overflow-hidden aspect-[16/10] bg-canvas-soft-2">
+            <img src="/images/alligator.jpg" alt="Feed the Alligators" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute top-3 left-3 bg-canvas/90 backdrop-blur-sm border border-hairline px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold tracking-wider text-ink">$10 / slot</div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <h3 class="text-lg font-bold text-ink tracking-tight flex items-center justify-between">
+                <span>Feed the Alligators</span>
+                <span class="text-xs font-mono text-mute font-normal">All Ages</span>
+              </h3>
+              <p class="text-xs text-body leading-relaxed">
+                Feed our 85 resident alligators from the safety of the Allapattah Swamp Experience walkways. Requires purchase of a feed token.
+              </p>
+            </div>
+            <a href="https://pos.zooworldpcb.com/zooworldpcb/checkout/default/addtocart/add/23" class="htpos-action-cart-23 w-full h-9 bg-canvas-soft-2 hover:bg-hairline text-ink text-xs font-semibold rounded-pill transition-colors mt-2 flex items-center justify-center">
+              Add to booking
+            </a>
+          </div>
+        </div>
+
+        <!-- Experience 6: Kangaroo -->
+        <div class="bg-canvas border border-hairline rounded-lg overflow-hidden shadow-level-2 flex flex-col justify-between group">
+          <div class="relative overflow-hidden aspect-[16/10] bg-canvas-soft-2">
+            <img src="/images/kangaroo.avif" alt="Meet a Kangaroo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute top-3 left-3 bg-canvas/90 backdrop-blur-sm border border-hairline px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold tracking-wider text-ink">$45 / person</div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <h3 class="text-lg font-bold text-ink tracking-tight flex items-center justify-between">
+                <span>Meet a Kangaroo</span>
+                <span class="text-xs font-mono text-mute font-normal">All Ages</span>
+              </h3>
+              <p class="text-xs text-body leading-relaxed">
+                Feed and wrap your arms around our joey baby kangaroos. Capture unique, heart-melting photos of this rare animal hold.
+              </p>
+            </div>
+            <a href="https://pos.zooworldpcb.com/zooworldpcb/checkout/default/addtocart/add/22" class="htpos-action-cart-22 w-full h-9 bg-canvas-soft-2 hover:bg-hairline text-ink text-xs font-semibold rounded-pill transition-colors mt-2 flex items-center justify-center">
+              Add to booking
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Zoo News Section (#news) -->
+  <section id="news" class="w-full py-16 bg-canvas border-b border-hairline px-4 md:px-6">
+    <div class="max-w-[1400px] mx-auto space-y-10">
+      
+      <!-- Section Title -->
+      <div class="text-left border-b border-hairline pb-6 space-y-2">
+        <span class="text-xs font-mono uppercase tracking-wider text-mute block font-semibold text-link">Zoo Updates</span>
+        <h2 class="display-lg text-ink font-bold text-3xl tracking-tight font-sans">Latest from the park.</h2>
+      </div>
+
+      <!-- Main News Block (card-marketing-large layout) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        
+        <!-- Aardwolf Birth Article (Left) -->
+        <div class="lg:col-span-8 bg-canvas border border-hairline rounded-lg shadow-level-3 overflow-hidden flex flex-col justify-between">
+          <div class="relative overflow-hidden aspect-[16/9] bg-canvas-soft-2 border-b border-hairline">
+            <img src="/images/ardwolf_pup.jpg" alt="Rare Aardwolf Birth at ZooWorld" class="w-full h-full object-contain object-center" />
+            <div class="absolute top-4 left-4 bg-primary text-on-primary border border-primary px-3 py-1 rounded text-xs font-mono font-bold tracking-wider">HISTORIC NEWS</div>
+          </div>
+          
+          <div class="p-6 md:p-8 flex-1 space-y-6">
+            <div class="space-y-3">
+              <span class="text-xs font-mono text-mute block">May 21, 2025 · Conservation Milestone</span>
+              <h3 class="display-md text-ink text-2xl font-bold tracking-tight">First Aardwolf pups born in the U.S. in over 40 years.</h3>
+              <p class="text-sm font-semibold text-body leading-relaxed">
+                History is made as ZooWorld Zoological Park announces the birth of the first aardwolf pups born in the U.S. since the early 1980s!
+              </p>
+            </div>
+
+            <!-- News detail paragraphs -->
+            <div class="text-xs text-body leading-relaxed space-y-4">
+              <p>
+                ZooWorld Zoological Park is thrilled to announce the birth of two rare aardwolf pups. This extraordinary event marks a major milestone in animal conservation and demonstrates their commitment to preserving species. The two pups were born in early April of 2025 to parents, "Oya" and "Shango," who have lived at ZooWorld for almost 3 years.
+              </p>
+              
+              <!-- Collapsible Content -->
+              <div id="full-aardwolf-story" class="hidden space-y-4 pt-1">
+                <p>
+                  ZooWorld’s animal care and leadership teams have been monitoring the progress of these special babies and their parents round the clock via remote den cameras. "We could not be more excited to finally make this announcement and we fully realize the significance of it. It has been our top priority to ensure the aardwolf family has had ample time to bond and that both the pups and the parents were thriving before we shared this exciting news," said Kayte Hogan, ZooWorld's CEO.
+                </p>
+                <p>
+                  The zoo is happy to report that the pups have been doing very well and that dad, "Shango," has been diligently guarding the den while mom, "Oya," has been tirelessly nursing and tending to her young. Now that the pups are over a month old, they are exploring more and have started to leave their den and play in their outdoor yard. Aardwolves are members of the hyena family, but are unique in that they are exclusively insectivores, feeding mainly on termites.
+                </p>
+                <blockquote class="border-l-2 border-warning pl-3 font-mono text-[11px] text-mute italic bg-canvas-soft p-3 rounded">
+                  "The best time to see them is right as the zoo opens at 9:30am or right before it closes at 5:00pm. They are a nocturnal species, so dad tends to sleep in the yard during the day while the pups are in their den." <br />
+                  <span class="block text-[10px] text-body font-bold font-sans not-italic mt-1.5">— Farrah Conti, Animal Care Curator</span>
+                </blockquote>
+                <p>
+                  COO Erika Newell added: "It’s been amazing to be able to remotely watch their growth and development while they are still in their den and it’s now extra exciting to see them playing outside in their yard. Because we were able to observe them remotely, we have been able to collect so much behavioral data that we didn’t have before."
+                </p>
+              </div>
+            </div>
+
+            <!-- Read toggle -->
+            <button id="toggle-story-btn" class="h-9 px-5 bg-canvas-soft-2 hover:bg-hairline text-ink text-xs font-semibold rounded-pill transition-colors flex items-center space-x-1 cursor-pointer">
+              <span id="toggle-story-text">Read Full Story</span>
+              <svg id="toggle-story-icon" class="w-3.5 h-3.5 transform transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Sidebar Mock News Announcements (Right) -->
+        <div class="lg:col-span-4 flex flex-col gap-4">
+          <!-- Card 2 -->
+          <div class="bg-canvas-soft border border-hairline rounded-lg p-5 shadow-level-2 space-y-3 flex-1 flex flex-col justify-between">
+            <div class="space-y-2">
+              <span class="text-[10px] font-mono text-mute block">June 15, 2026 · Park Notice</span>
+              <h4 class="text-sm font-bold text-ink leading-snug">New Budgie Aviary walk-through is open.</h4>
+              <p class="text-xs text-body leading-relaxed">
+                Interact with hundreds of colorful parakeets inside our newly renovated flight aviary. Feed sticks are available at admission!
+              </p>
+            </div>
+            <a href="#visit" class="text-xs text-link font-mono font-medium hover:underline inline-flex items-center space-x-1">
+              <span>View visiting hours</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </a>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="bg-canvas-soft border border-hairline rounded-lg p-5 shadow-level-2 space-y-3 flex-1 flex flex-col justify-between">
+            <div class="space-y-2">
+              <span class="text-[10px] font-mono text-mute block">July 02, 2026 · Seasonal Info</span>
+              <h4 class="text-sm font-bold text-ink leading-snug">Allapattah Swamp alligator feed times.</h4>
+              <p class="text-xs text-body leading-relaxed">
+                Feedings now begin daily at 11:30 AM and 2:30 PM. Watch our alligator care team deliver safe and educational sessions.
+              </p>
+            </div>
+            <a href="https://pos.zooworldpcb.com/zooworldpcb/checkout/default/addtocart/add/23" class="htpos-action-cart-23 text-xs text-link font-mono font-medium hover:underline inline-flex items-center space-x-1 self-start">
+              <span>Add alligator feed token</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Interactive script to toggle full news story expansion -->
+  <script is:inline>
+    document.addEventListener('DOMContentLoaded', () => {
+      const toggleBtn = document.getElementById('toggle-story-btn');
+      const storyText = document.getElementById('toggle-story-text');
+      const storyIcon = document.getElementById('toggle-story-icon');
+      const fullStory = document.getElementById('full-aardwolf-story');
+      
+      if (toggleBtn && fullStory) {
+        toggleBtn.addEventListener('click', () => {
+          if (fullStory.classList.contains('hidden')) {
+            fullStory.classList.remove('hidden');
+            storyText.innerText = "Read Less";
+            storyIcon.classList.add('rotate-180');
+          } else {
+            fullStory.classList.add('hidden');
+            storyText.innerText = "Read Full Story";
+            storyIcon.classList.remove('rotate-180');
+          }
+        });
+      }
+    });
+  </script>
+
+  <!-- Testimonials Section (#testimonials) -->
+  <section id="testimonials" class="w-full py-16 bg-canvas-soft-2 border-b border-hairline px-4 md:px-6">
+    <div class="max-w-[1400px] mx-auto space-y-12">
+      
+      <!-- Section Title -->
+      <div class="text-center max-w-2xl mx-auto space-y-3">
+        <span class="text-xs font-mono uppercase tracking-wider text-mute block font-semibold text-violet">Visitor Feedback</span>
+        <h2 class="display-lg text-ink font-bold text-3xl tracking-tight font-sans">Loved by families and tourists.</h2>
+        <p class="text-sm text-body">Hear from some of our amazing customers who experienced our hands-on wildlife encounters.</p>
+      </div>
+
+      <!-- Testimonials grid (3-column layout matching DESIGN.md card-marketing) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Review 1: Lemur Experience -->
+        <div class="bg-canvas border border-hairline rounded-lg p-6 shadow-level-3 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <!-- Stars rating -->
+            <div class="flex items-center text-warning">
+              <span class="text-base font-bold font-mono">★★★★★</span>
+              <span class="text-[10px] font-mono text-mute ml-2 uppercase tracking-wider">Lemur Encounter</span>
+            </div>
+            <p class="text-xs text-body leading-relaxed">
+              "This isn't a regular zoo like you would find in a large city. It's a compact, enjoyable stop to see animals up close. You can feed a giraffe, parakeets and petting zoo animals so it's perfect for children. I loved my lemur encounter! The staff member explained everything very well so I knew what to do. It was the highlight of my time at Panama City Beach."
+            </p>
+          </div>
+          <!-- Reviewer Info -->
+          <div class="flex items-center space-x-3 pt-2 border-t border-hairline font-sans">
+            <div class="w-8 h-8 rounded-full bg-violet-soft text-violet-deep flex items-center justify-center font-mono text-xs font-bold">A</div>
+            <div>
+              <span class="text-xs font-bold text-ink block">392amyn</span>
+              <span class="text-[10px] text-mute block font-mono">via Tripadvisor</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2: General Review -->
+        <div class="bg-canvas border border-hairline rounded-lg p-6 shadow-level-3 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <!-- Stars rating -->
+            <div class="flex items-center text-warning">
+              <span class="text-base font-bold font-mono">★★★★★</span>
+              <span class="text-[10px] font-mono text-mute ml-2 uppercase tracking-wider">Highly Recommended</span>
+            </div>
+            <p class="text-xs text-body leading-relaxed">
+              "I really can't say enough great things about this zoo. I loved it so much that I worked there briefly just to be around the animals. The animal care team is always professional and 'on their game.' They always strive for excellence even under the most challenging situations. The guest services and maintenance staff are great too. Management is superlative."
+            </p>
+          </div>
+          <!-- Reviewer Info -->
+          <div class="flex items-center space-x-3 pt-2 border-t border-hairline font-sans">
+            <div class="w-8 h-8 rounded-full bg-cyan-soft text-cyan-deep flex items-center justify-center font-mono text-xs font-bold">B</div>
+            <div>
+              <span class="text-xs font-bold text-ink block">Bryan L.</span>
+              <span class="text-[10px] text-mute block font-mono">via Tripadvisor</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3: Birthday Parties -->
+        <div class="bg-canvas border border-hairline rounded-lg p-6 shadow-level-3 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <!-- Stars rating -->
+            <div class="flex items-center text-warning">
+              <span class="text-base font-bold font-mono">★★★★★</span>
+              <span class="text-[10px] font-mono text-mute ml-2 uppercase tracking-wider">Birthday Event</span>
+            </div>
+            <p class="text-xs text-body leading-relaxed">
+              "The best birthday for a kid hands down. The staff was awesome 👏 They literally did everything asked for and above, including hauling things from my car to the party table. The assistant we had was absolutely amazing and the kids just loved him. I really suggest the animal experience as these kids loved the Lemurs and will forever remember that."
+            </p>
+          </div>
+          <!-- Reviewer Info -->
+          <div class="flex items-center space-x-3 pt-2 border-t border-hairline font-sans">
+            <div class="w-8 h-8 rounded-full bg-warning-soft text-warning-deep flex items-center justify-center font-mono text-xs font-bold">C</div>
+            <div>
+              <span class="text-xs font-bold text-ink block">Clara M.</span>
+              <span class="text-[10px] text-mute block font-mono">via Tripadvisor</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Parties & Events (#events) -->
+  <section id="events" class="w-full py-16 bg-canvas border-b border-hairline px-4 md:px-6">
+    <div class="max-w-[1400px] mx-auto space-y-12">
+      
+      <!-- Layout matching card-marketing-large for events block -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 bg-canvas border border-hairline rounded-lg shadow-level-3 p-6 md:p-10 items-center">
+        
+        <div class="lg:col-span-7 space-y-6">
+          <span class="text-xs font-mono uppercase tracking-wider text-warning-deep block font-semibold">Special Gatherings</span>
+          <h2 class="display-lg text-ink font-bold text-3xl sm:text-4xl tracking-tight leading-tight">Host your event in the wild.</h2>
+          <p class="text-sm sm:text-base text-body leading-relaxed">
+            From birthday parties with custom animal interactions to large school field trips and private corporate facility rentals, ZooWorld offers uniquely custom event packages.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 font-mono text-xs">
+            <div class="space-y-1 border-l-2 border-warning pl-3">
+              <span class="text-body font-semibold block">Field Trips</span>
+              <span class="text-mute block">Discounted school rates and educational guide sheets.</span>
+            </div>
+            <div class="space-y-1 border-l-2 border-violet pl-3">
+              <span class="text-body font-semibold block">Birthday Parties</span>
+              <span class="text-mute block">Private pavilion rentals, cake space, and custom encounters.</span>
+            </div>
+            <div class="space-y-1 border-l-2 border-cyan pl-3">
+              <span class="text-body font-semibold block">Group Rates</span>
+              <span class="text-mute block">Discounted entrance rates for parties of 15 or more.</span>
+            </div>
+          </div>
+
+          <div class="flex items-center space-x-3 pt-3">
+            <a href="mailto:GuestExperience@ZooWorldpcb.com" class="h-10 bg-primary text-on-primary hover:bg-primary/95 text-xs font-semibold px-6 rounded-pill shadow-sm transition-transform duration-150 hover:scale-[1.02] flex items-center justify-center">
+              Request Booking Info
+            </a>
+            <a href={`tel:+18508183823`} class="h-10 border border-hairline text-ink hover:bg-canvas-soft-2 text-xs font-semibold px-6 rounded-pill flex items-center justify-center font-mono">
+              (850) 818-3823
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 aspect-[4/3] bg-canvas-soft-2 rounded-md overflow-hidden relative border border-hairline">
+          <img src="/images/birthday_image.jpg" alt="ZooWorld Birthday Parties" class="w-full h-full object-cover" />
+          <div class="absolute bottom-3 left-3 bg-primary/90 text-on-primary backdrop-blur-sm px-3 py-1 rounded text-xs font-mono">
+            ZooWorld Celebrations
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Plan Your Trip (#plan) -->
+  <section id="plan" class="w-full py-16 bg-canvas-soft border-b border-hairline px-4 md:px-6">
+    <div class="max-w-[1400px] mx-auto space-y-12">
+      
+      <div class="text-center max-w-2xl mx-auto space-y-3">
+        <span class="text-xs font-mono uppercase tracking-wider text-mute block">Trip Planner</span>
+        <h2 class="display-lg text-ink font-bold text-3xl tracking-tight">Know before you go.</h2>
+        <p class="text-sm text-body">Everything you need to locate the park, access departments, and plan a perfect vacation day on the PCB coast.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        
+        <!-- Details Card -->
+        <div class="lg:col-span-5 bg-canvas border border-hairline rounded-lg shadow-level-3 p-6 flex flex-col justify-between space-y-6">
+          <div class="space-y-6">
+            <div>
+              <span class="text-xs font-mono uppercase text-mute tracking-wider block border-b border-hairline pb-2 mb-3">Address & Directions</span>
+              <p class="text-sm font-semibold text-ink">{address}</p>
+              <p class="text-xs text-body mt-2">Located on Front Beach Road in Panama City Beach, just minutes away from local beach resorts and attractions.</p>
+              <a href={`https://maps.google.com/?q=${encodeURIComponent(address)}`} target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1 text-xs text-link font-medium hover:underline mt-2">
+                <span>View on Google Maps</span>
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+              </a>
+            </div>
+
+            <div>
+              <span class="text-xs font-mono uppercase text-mute tracking-wider block border-b border-hairline pb-2 mb-3">Department Directories</span>
+              <div class="space-y-2 text-xs font-mono">
+                <div class="flex justify-between py-1">
+                  <span class="text-body font-medium">Tickets & Membership</span>
+                  <a href={`mailto:${emailGroups}`} class="text-link hover:underline">{emailGroups}</a>
+                </div>
+                <div class="flex justify-between py-1">
+                  <span class="text-body font-medium">Animal Experiences</span>
+                  <a href={`mailto:${emailEncounters}`} class="text-link hover:underline">{emailEncounters}</a>
+                </div>
+                <div class="flex justify-between py-1">
+                  <span class="text-body font-medium">Field Trips & Parties</span>
+                  <a href={`mailto:${emailParties}`} class="text-link hover:underline">{emailParties}</a>
+                </div>
+                <div class="flex justify-between py-1">
+                  <span class="text-body font-medium">Job Openings & Interns</span>
+                  <a href={`mailto:${emailAdmin}`} class="text-link hover:underline">{emailAdmin}</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button onclick="openTicketModal()" class="w-full h-11 bg-primary text-on-primary hover:bg-primary/95 text-xs font-semibold rounded-pill shadow-sm transition-transform duration-150 hover:scale-[1.01]">
+            Purchase Tickets Now
+          </button>
+        </div>
+
+        <!-- Google Maps Embed placeholder / visual representation -->
+        <div class="lg:col-span-7 bg-canvas border border-hairline rounded-lg overflow-hidden shadow-level-3 flex flex-col justify-between min-h-[350px]">
+          <div class="bg-canvas-soft-2 flex-1 relative flex items-center justify-center overflow-hidden border-b border-hairline">
+            <!-- Simulated interactive map using coordinates and custom UI indicators -->
+            <div class="absolute inset-0 bg-sky-100 opacity-60">
+              <!-- Grid lines mimicking map details -->
+              <div class="w-full h-full bg-[radial-gradient(#ddd_1px,transparent_1px)] [background-size:16px_16px]"></div>
+            </div>
+            
+            <!-- Road lines visual -->
+            <div class="absolute h-6 bg-yellow-100 w-full rotate-12 border-y border-yellow-200"></div>
+            <div class="absolute w-8 bg-sky-200 h-full rotate-45 border-x border-sky-300"></div>
+
+            <!-- PIN -->
+            <div class="relative z-10 flex flex-col items-center space-y-1">
+              <div class="w-10 h-10 bg-primary text-on-primary rounded-full flex items-center justify-center shadow-lg border-2 border-canvas animate-bounce">
+                <span class="text-sm">🐊</span>
+              </div>
+              <div class="bg-canvas text-ink px-3 py-1 rounded shadow border border-hairline text-xs font-semibold font-mono text-center">
+                ZooWorld PCB
+                <span class="block text-[9px] font-normal text-mute">9008 Front Beach Rd</span>
+              </div>
+            </div>
+          </div>
+          <div class="p-4 bg-canvas flex items-center justify-between text-xs text-body font-mono">
+            <span>Coordinates: 30.1786° N, 85.7946° W</span>
+            <a href={`https://maps.google.com/?q=${encodeURIComponent(address)}`} target="_blank" rel="noopener noreferrer" class="text-link hover:underline flex items-center space-x-1">
+              <span>Directions API</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Contact Us & FAQ & Newsletter (#contact) -->
+  <section id="contact" class="w-full py-16 bg-canvas border-b border-hairline px-4 md:px-6">
+    <div class="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+      
+      <!-- Contact Info & newsletter (left-side) -->
+      <div class="lg:col-span-5 space-y-8">
+        <div class="space-y-3">
+          <span class="text-xs font-mono uppercase tracking-wider text-mute block font-semibold">Stay in touch</span>
+          <h2 class="display-lg text-ink font-bold text-3xl tracking-tight">Contact ZooWorld PCB.</h2>
+          <p class="text-sm text-body leading-relaxed">
+            Have questions about animal diets, guide availability, group discounts, or reservations? Send us a mail, drop by, or phone us directly.
+          </p>
+        </div>
+
+        <!-- Working dialable contact number & info -->
+        <div class="space-y-3 border-y border-hairline py-4">
+          <div class="flex items-center space-x-3">
+            <div class="w-8 h-8 rounded-full border border-hairline flex items-center justify-center text-ink text-sm bg-canvas-soft-2 font-semibold">📞</div>
+            <div>
+              <span class="text-[9px] font-mono uppercase text-mute block">Phone Support</span>
+              <a href={`tel:+18508183823`} class="text-sm font-bold text-ink hover:underline font-mono">{phoneNumber}</a>
+            </div>
+          </div>
+          <div class="flex items-center space-x-3">
+            <div class="w-8 h-8 rounded-full border border-hairline flex items-center justify-center text-ink text-sm bg-canvas-soft-2 font-semibold">✉️</div>
+            <div>
+              <span class="text-[9px] font-mono uppercase text-mute block">General Enquiries</span>
+              <a href={`mailto:${emailAdmin}`} class="text-sm font-bold text-ink hover:underline font-mono">{emailAdmin}</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Newsletter Signup (working client-side handler) -->
+        <div class="bg-canvas-soft border border-hairline rounded-lg p-5 shadow-level-2 space-y-4" id="newsletter-container">
+          <div class="space-y-1">
+            <span class="text-xs font-mono uppercase text-body tracking-wider block font-semibold">Subscribe to wild news</span>
+            <p class="text-xs text-mute leading-relaxed">Sign up to receive discount codes, safari insights, and notices on new animal arrivals.</p>
+          </div>
+          
+          <form id="newsletter-form" class="space-y-2">
+            <div class="flex space-x-2">
+              <input type="email" id="newsletter-email" required placeholder="name@domain.com" class="flex-1 h-10 px-3 bg-canvas border border-hairline rounded-sm text-xs focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary font-sans" />
+              <button type="submit" class="h-10 bg-primary text-on-primary hover:bg-primary/95 text-xs font-semibold px-4 rounded-sm shadow-sm transition-transform duration-150 hover:scale-[1.01] cursor-pointer">
+                Subscribe
+              </button>
+            </div>
+            <p id="newsletter-error" class="hidden text-[10px] text-error font-mono font-medium"></p>
+          </form>
+
+          <!-- Newsletter Success Confirmation State -->
+          <div id="newsletter-success" class="hidden space-y-3 p-3 bg-success/5 border border-success/20 rounded-md text-center">
+            <span class="text-sm font-semibold text-ink block">🎉 Subscribed successfully!</span>
+            <p class="text-xs text-body leading-tight">Thank you! Check your inbox for updates and your <strong>10% off</strong> ticket booking promo code.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Section (right-side) -->
+      <div class="lg:col-span-7 space-y-6">
+        <h3 class="text-xs font-mono uppercase text-mute tracking-wider block font-semibold border-b border-hairline pb-2">Frequently Asked Questions</h3>
+        
+        <div class="space-y-4 divide-y divide-hairline">
+          <!-- Q1 -->
+          <div class="space-y-1 pt-3">
+            <h4 class="text-sm font-semibold text-ink">Do we need tickets in advance for animal encounters?</h4>
+            <p class="text-xs text-body leading-relaxed">
+              We highly recommend booking experiences in advance. Slots are limited to ensure animals are not overwhelmed, and they often sell out early in the day.
+            </p>
+          </div>
+
+          <!-- Q2 -->
+          <div class="space-y-1 pt-3">
+            <h4 class="text-sm font-semibold text-ink">How large is the park and how long is a typical visit?</h4>
+            <p class="text-xs text-body leading-relaxed">
+              ZooWorld is a compact 5-acre facility. Most families spend between 2 to 3 hours exploring the interactive aviaries, exhibits, and enjoying the feeding encounters.
+            </p>
+          </div>
+
+          <!-- Q3 -->
+          <div class="space-y-1 pt-3">
+            <h4 class="text-sm font-semibold text-ink">Are there age restrictions for animal encounters?</h4>
+            <p class="text-xs text-body leading-relaxed">
+              Yes, age requirements vary. For example, the sloth encounter requires attendees to be at least 8 years old, and children under 8 require a paying accompanying adult. Capybara and Kangaroo encounters have no strict age limit.
+            </p>
+          </div>
+
+          <!-- Q4 -->
+          <div class="space-y-1 pt-3">
+            <h4 class="text-sm font-semibold text-ink">Are you open on holidays?</h4>
+            <p class="text-xs text-body leading-relaxed">
+              We are open daily from 9:30 AM to 5:00 PM. We are only closed on Thanksgiving Day and Christmas Day.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer (footer style from DESIGN.md) -->
+  <footer class="w-full py-16 bg-primary text-on-primary px-4 md:px-6">
+    <div class="max-w-[1400px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 border-b border-hairline-strong pb-12 mb-8 text-sm">
+      
+      <!-- Col 1 -->
+      <div class="space-y-4">
+        <div class="flex items-center space-x-2">
+          <img src="/images/zooworld_logo.png" alt="ZooWorld Logo" class="h-12 sm:h-14 w-auto bg-canvas rounded p-1 object-contain" />
+          <span class="font-mono text-lg font-bold text-on-primary">
+            ZooWorld
+          </span>
+        </div>
+        <p class="text-xs text-mute max-w-xs leading-relaxed">
+          ZooWorld is a 5-acre zoological conservatory in Panama City Beach, FL, home to 200+ animals and interactive encounter experiences.
+        </p>
+        <span class="text-xs font-mono text-mute block">© 2026 ZooWorld Conservatory. All rights reserved.</span>
+      </div>
+
+      <!-- Col 2 -->
+      <div class="space-y-4">
+        <h4 class="text-xs font-mono uppercase tracking-wider text-cyan font-semibold">Location & Contact</h4>
+        <p class="text-xs text-mute leading-relaxed">
+          {address}<br />
+          Panama City Beach, FL 32407
+        </p>
+        <p class="text-xs text-mute font-mono leading-relaxed">
+          Tel: <a href={`tel:+18508183823`} class="hover:text-on-primary hover:underline">{phoneNumber}</a><br />
+          Admin: <a href={`mailto:${emailAdmin}`} class="hover:text-on-primary hover:underline">{emailAdmin}</a>
+        </p>
+      </div>
+
+      <!-- Col 3 -->
+      <div class="space-y-4">
+        <h4 class="text-xs font-mono uppercase tracking-wider text-cyan font-semibold">Quick Navigation</h4>
+        <div class="flex flex-col space-y-2 text-xs text-mute">
+          <a href="#visit" class="hover:text-on-primary hover:underline transition-colors">Admission Fees</a>
+          <a href="#experiences" class="hover:text-on-primary hover:underline transition-colors">Animal Encounters</a>
+          <a href="#news" class="hover:text-on-primary hover:underline transition-colors">Latest News</a>
+          <a href="#events" class="hover:text-on-primary hover:underline transition-colors">Event & Party Rentals</a>
+          <a href="#plan" class="hover:text-on-primary hover:underline transition-colors">Directions & Map Info</a>
+        </div>
+      </div>
+
+      <!-- Col 4 -->
+      <div class="space-y-4">
+        <h4 class="text-xs font-mono uppercase tracking-wider text-cyan font-semibold">Connect & Support</h4>
+        
+        <!-- Social accounts linking to actual handles -->
+        <div class="flex space-x-3">
+          <a href="https://www.facebook.com/ZooWorldPCB/" target="_blank" rel="noopener noreferrer" class="p-2 border border-hairline-strong rounded hover:bg-canvas-soft-2 hover:text-ink transition-colors flex items-center justify-center" aria-label="Facebook">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.75z"></path></svg>
+          </a>
+          <a href="https://www.instagram.com/zooworldpcb/" target="_blank" rel="noopener noreferrer" class="p-2 border border-hairline-strong rounded hover:bg-canvas-soft-2 hover:text-ink transition-colors flex items-center justify-center" aria-label="Instagram">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+          </a>
+        </div>
+        
+        <!-- Privacy Policy trigger to modal, solving bug 5 -->
+        <div class="pt-2">
+          <button onclick="openPrivacyModal()" class="text-xs text-mute hover:text-on-primary hover:underline transition-colors font-mono cursor-pointer">
+            Privacy Policy & Terms
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Ticketing and Privacy Modals -->
+  <TicketModal />
+  <PrivacyModal />
+
+  <!-- Script for toggling navigation on mobile and interactive newsletter submission -->
+  <script is:inline>
+    // Navigation Drawer Toggling
+    const trigger = document.getElementById('mobile-menu-trigger');
+    const drawer = document.getElementById('mobile-menu');
+    
+    function toggleMobileMenu() {
+      if (drawer.classList.contains('hidden')) {
+        drawer.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+        // Let it draw
+        setTimeout(() => {
+          drawer.classList.remove('translate-x-full');
+        }, 10);
+      } else {
+        closeMobileMenu();
+      }
+    }
+    
+    function closeMobileMenu() {
+      drawer.classList.add('translate-x-full');
+      document.body.classList.remove('overflow-hidden');
+      setTimeout(() => {
+        drawer.classList.add('hidden');
+      }, 300);
+    }
+    
+    if (trigger) {
+      trigger.addEventListener('click', toggleMobileMenu);
+    }
+
+    // Newsletter Validation and Confirmation State
+    const nsForm = document.getElementById('newsletter-form');
+    const nsEmailInput = document.getElementById('newsletter-email');
+    const nsError = document.getElementById('newsletter-error');
+    
+    if (nsForm) {
+      nsForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = nsEmailInput.value.trim();
+        nsError.classList.add('hidden');
+        
+        // Basic check
+        if (!email.includes('@') || email.length < 5) {
+          nsError.innerText = "Please enter a valid email address.";
+          nsError.classList.remove('hidden');
+          return;
+        }
+        
+        // Hide form, show confirmation state
+        nsForm.classList.add('hidden');
+        document.getElementById('newsletter-success').classList.remove('hidden');
+      });
+    }
+
+    // Theme Toggle Logic
+    const themeToggleBtn = document.getElementById('dark-mode-toggle');
+    const sunIcon = document.getElementById('theme-sun-icon');
+    const moonIcon = document.getElementById('theme-moon-icon');
+
+    function updateIcons(theme) {
+      if (theme === 'dark') {
+        sunIcon.classList.remove('hidden');
+        moonIcon.classList.add('hidden');
+      } else {
+        sunIcon.classList.add('hidden');
+        moonIcon.classList.remove('hidden');
+      }
+    }
+
+    // Initial state
+    const currentTheme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+    updateIcons(currentTheme);
+
+    if (themeToggleBtn) {
+      themeToggleBtn.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.contains('dark');
+        if (isDark) {
+          document.documentElement.classList.remove('dark');
+          localStorage.setItem('theme', 'light');
+          updateIcons('light');
+        } else {
+          document.documentElement.classList.add('dark');
+          localStorage.setItem('theme', 'dark');
+          updateIcons('dark');
+        }
+      });
+    }
+  </script>
 </Layout>

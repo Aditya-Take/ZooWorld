@@ -1,0 +1,104 @@
+---
+// src/components/PrivacyModal.astro
+---
+
+<div id="privacy-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm transition-opacity duration-300">
+  <!-- Modal box (ex-modal-card style) -->
+  <div class="relative w-full max-w-2xl bg-canvas rounded-lg shadow-level-5 max-h-[80vh] flex flex-col overflow-hidden border border-hairline transition-all duration-300 transform scale-95 opacity-0" id="privacy-modal-content">
+    
+    <!-- Header -->
+    <div class="flex items-center justify-between p-6 border-b border-hairline bg-canvas">
+      <div>
+        <h2 class="display-sm text-ink text-2xl font-semibold tracking-tight">Privacy Policy.</h2>
+        <p class="text-xs font-mono text-mute uppercase mt-1 tracking-wider">ZooWorld PCB legal notice</p>
+      </div>
+      <button id="close-privacy-modal" class="p-2 text-mute hover:text-ink rounded-full border border-hairline hover:bg-canvas-soft transition-colors" aria-label="Close modal">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Scrollable content (using body-sm / rich-text style) -->
+    <div class="flex-1 overflow-y-auto p-6 space-y-6 bg-canvas text-body text-sm leading-relaxed no-scrollbar">
+      
+      <p class="font-mono text-xs text-mute">Last Updated: July 2026</p>
+      
+      <p>Welcome to ZooWorld Zoological and Botanical Conservatory's website. We are committed to protecting your privacy. This Privacy Policy details how we collect, use, and store information when you use our website, book experiences, or interact with us online.</p>
+
+      <div class="space-y-2">
+        <h3 class="font-semibold text-ink text-base">1. Information We Collect</h3>
+        <p>When you purchase tickets or sign up for our newsletter, we collect personal details including your full name, email address, date of visit, and ticket selections. We do not store financial or credit card information on our servers; all payments are processed securely through certified third-party merchant accounts.</p>
+      </div>
+
+      <div class="space-y-2">
+        <h3 class="font-semibold text-ink text-base">2. How We Use Information</h3>
+        <p>Your details are used to process admission tickets, confirm animal experiences, deliver booking receipts with barcodes, and occasionally email updates or promotions (if you explicitly opt-in to our newsletter). We will never sell, rent, or trade your contact info to third parties.</p>
+      </div>
+
+      <div class="space-y-2">
+        <h3 class="font-semibold text-ink text-base">3. Cookies & Tracking</h3>
+        <p>We use standard analytical cookies to monitor traffic flows and understand website usage. This information is anonymous and helps us optimize our website for future PCB tourists and visitors. You can configure your browser to reject cookies if preferred.</p>
+      </div>
+
+      <div class="space-y-2">
+        <h3 class="font-semibold text-ink text-base">4. Your Consent</h3>
+        <p>By purchasing tickets or signing up for newsletters on our platform, you consent to the terms of this Privacy Policy. If you would like to inspect, modify, or delete your contact details from our records, please contact our administrator.</p>
+      </div>
+
+      <div class="space-y-2">
+        <h3 class="font-semibold text-ink text-base">5. Contact Administration</h3>
+        <p>For inquiries regarding our privacy terms, please reach out to our staff at <a href="mailto:admin@zooworldpcb.com" class="text-link hover:underline font-mono">admin@zooworldpcb.com</a> or phone <a href="tel:+18508183823" class="text-link hover:underline font-mono">(850) 818-3823</a>.</p>
+      </div>
+
+    </div>
+
+    <!-- Footer checkout bar -->
+    <div class="p-6 border-t border-hairline bg-canvas-soft flex justify-end">
+      <button id="accept-privacy-btn" class="h-10 bg-primary text-on-primary hover:bg-primary/95 text-xs font-semibold px-6 rounded-pill shadow-sm transition-transform duration-200 hover:scale-[1.02]">
+        I Understand
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', () => {
+    const modal = document.getElementById('privacy-modal');
+    const modalContent = document.getElementById('privacy-modal-content');
+    
+    function closePrivacy() {
+      modalContent.classList.remove('scale-100', 'opacity-100');
+      modalContent.classList.add('scale-95', 'opacity-0');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+      }, 300);
+    }
+    
+    document.getElementById('close-privacy-modal').addEventListener('click', closePrivacy);
+    document.getElementById('accept-privacy-btn').addEventListener('click', closePrivacy);
+    
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        closePrivacy();
+      }
+    });
+  });
+
+  // Globally open privacy modal function
+  window.openPrivacyModal = function() {
+    const modal = document.getElementById('privacy-modal');
+    const modalContent = document.getElementById('privacy-modal-content');
+    
+    document.body.classList.add('overflow-hidden');
+    modal.classList.remove('hidden');
+    
+    // Force DOM repaint
+    setTimeout(() => {
+      modalContent.classList.remove('scale-95', 'opacity-0');
+      modalContent.classList.add('scale-100', 'opacity-100');
+    }, 10);
+  };
+</script>

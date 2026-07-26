@@ -1,0 +1,510 @@
+---
+// src/components/TicketModal.astro
+---
+
+<div id="ticket-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm transition-opacity duration-300">
+  <!-- Modal box (ex-modal-card style) -->
+  <div class="relative w-full max-w-2xl bg-canvas rounded-lg shadow-level-5 max-h-[90vh] flex flex-col overflow-hidden animate-float-disabled border border-hairline transition-all duration-300 transform scale-95 opacity-0" id="ticket-modal-content">
+    
+    <!-- Header -->
+    <div class="flex items-center justify-between p-6 border-b border-hairline bg-canvas">
+      <div>
+        <h2 class="display-sm text-ink text-2xl font-semibold tracking-tight">Purchase tickets.</h2>
+        <p class="text-xs font-mono text-mute uppercase mt-1 tracking-wider">ZooWorld PCB booking portal</p>
+      </div>
+      <button id="close-ticket-modal" class="p-2 text-mute hover:text-ink rounded-full border border-hairline hover:bg-canvas-soft transition-colors" aria-label="Close modal">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Scrollable content -->
+    <div class="flex-1 overflow-y-auto p-6 space-y-8 bg-canvas-soft-2 no-scrollbar" id="modal-form-view">
+      
+      <!-- Date Picker -->
+      <div class="p-5 bg-canvas rounded-md border border-hairline shadow-level-2 space-y-3">
+        <label for="visit-date" class="block text-xs font-mono uppercase text-body tracking-wider">1. Select visit date</label>
+        <input type="date" id="visit-date" required class="w-full h-10 px-3 bg-canvas border border-hairline rounded-sm text-sm focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary font-sans" />
+      </div>
+
+      <!-- Tickets selection -->
+      <div class="p-5 bg-canvas rounded-md border border-hairline shadow-level-2 space-y-4">
+        <h3 class="text-xs font-mono uppercase text-body tracking-wider">2. Choose admission tickets</h3>
+        
+        <div class="divide-y divide-hairline">
+          <!-- Adult -->
+          <div class="flex items-center justify-between py-3">
+            <div>
+              <p class="text-sm font-medium text-ink">Adult Admission</p>
+              <p class="text-xs text-mute mt-0.5">Ages 13 - 64</p>
+            </div>
+            <div class="flex items-center space-x-3">
+              <span class="text-sm font-mono text-body">$25.95</span>
+              <div class="flex items-center border border-hairline rounded-sm">
+                <button type="button" class="px-2.5 py-1 text-body hover:bg-canvas-soft-2" onclick="adjustCount('adult', -1)">-</button>
+                <span id="adult-count" class="px-3 py-1 text-sm font-mono font-medium">0</span>
+                <button type="button" class="px-2.5 py-1 text-body hover:bg-canvas-soft-2" onclick="adjustCount('adult', 1)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Child -->
+          <div class="flex items-center justify-between py-3">
+            <div>
+              <p class="text-sm font-medium text-ink">Child Admission</p>
+              <p class="text-xs text-mute mt-0.5">Ages 2 - 12 (Under 2 free)</p>
+            </div>
+            <div class="flex items-center space-x-3">
+              <span class="text-sm font-mono text-body">$19.95</span>
+              <div class="flex items-center border border-hairline rounded-sm">
+                <button type="button" class="px-2.5 py-1 text-body hover:bg-canvas-soft-2" onclick="adjustCount('child', -1)">-</button>
+                <span id="child-count" class="px-3 py-1 text-sm font-mono font-medium">0</span>
+                <button type="button" class="px-2.5 py-1 text-body hover:bg-canvas-soft-2" onclick="adjustCount('child', 1)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Senior -->
+          <div class="flex items-center justify-between py-3">
+            <div>
+              <p class="text-sm font-medium text-ink">Senior Admission</p>
+              <p class="text-xs text-mute mt-0.5">Ages 65+</p>
+            </div>
+            <div class="flex items-center space-x-3">
+              <span class="text-sm font-mono text-body">$22.95</span>
+              <div class="flex items-center border border-hairline rounded-sm">
+                <button type="button" class="px-2.5 py-1 text-body hover:bg-canvas-soft-2" onclick="adjustCount('senior', -1)">-</button>
+                <span id="senior-count" class="px-3 py-1 text-sm font-mono font-medium">0</span>
+                <button type="button" class="px-2.5 py-1 text-body hover:bg-canvas-soft-2" onclick="adjustCount('senior', 1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Experience Add-ons -->
+      <div class="p-5 bg-canvas rounded-md border border-hairline shadow-level-2 space-y-4">
+        <div>
+          <h3 class="text-xs font-mono uppercase text-body tracking-wider">3. Add Interactive Experiences</h3>
+          <p class="text-[11px] text-mute mt-1">At-will encounters with our wildlife guides. Price per person. Admission ticket required.</p>
+        </div>
+
+        <div class="divide-y divide-hairline">
+          <!-- Sloth -->
+          <div class="flex items-center justify-between py-3">
+            <div>
+              <p class="text-sm font-medium text-ink">Sloth Feed & Cuddle</p>
+              <p class="text-xs text-mute mt-0.5">Feed and interact with our sloths</p>
+            </div>
+            <div class="flex items-center space-x-3">
+              <span class="text-sm font-mono text-body">$45.00</span>
+              <div class="flex items-center border border-hairline rounded-sm">
+                <button type="button" class="px-2.5 py-1 text-body hover:bg-canvas-soft-2" onclick="adjustCount('sloth', -1)">-</button>
+                <span id="sloth-count" class="px-3 py-1 text-sm font-mono font-medium">0</span>
+                <button type="button" class="px-2.5 py-1 text-body hover:bg-canvas-soft-2" onclick="adjustCount('sloth', 1)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Crow Painting -->
+          <div class="flex items-center justify-between py-3">
+            <div>
+              <p class="text-sm font-medium text-ink">Paint with a Crow</p>
+              <p class="text-xs text-mute mt-0.5">Unleash your inner artist alongside our talented resident crows who will paint a custom masterpiece</p>
+            </div>
+            <div class="flex items-center space-x-3">
+              <span class="text-sm font-mono text-body">$25.00</span>
+              <div class="flex items-center border border-hairline rounded-sm">
+                <button type="button" class="px-2.5 py-1 text-body hover:bg-canvas-soft-2" onclick="adjustCount('crow', -1)">-</button>
+                <span id="crow-count" class="px-3 py-1 text-sm font-mono font-medium">0</span>
+                <button type="button" class="px-2.5 py-1 text-body hover:bg-canvas-soft-2" onclick="adjustCount('crow', 1)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Capybara -->
+          <div class="flex items-center justify-between py-3">
+            <div>
+              <p class="text-sm font-medium text-ink">Capybara Cuddle</p>
+              <p class="text-xs text-mute mt-0.5">Sit with and pet the largest rodents in the world</p>
+            </div>
+            <div class="flex items-center space-x-3">
+              <span class="text-sm font-mono text-body">$45.00</span>
+              <div class="flex items-center border border-hairline rounded-sm">
+                <button type="button" class="px-2.5 py-1 text-body hover:bg-canvas-soft-2" onclick="adjustCount('capybara', -1)">-</button>
+                <span id="capybara-count" class="px-3 py-1 text-sm font-mono font-medium">0</span>
+                <button type="button" class="px-2.5 py-1 text-body hover:bg-canvas-soft-2" onclick="adjustCount('capybara', 1)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kangaroo -->
+          <div class="flex items-center justify-between py-3">
+            <div>
+              <p class="text-sm font-medium text-ink">Hold a Baby Kangaroo</p>
+              <p class="text-xs text-mute mt-0.5">Hold and snap photos with our baby kangaroos</p>
+            </div>
+            <div class="flex items-center space-x-3">
+              <span class="text-sm font-mono text-body">$45.00</span>
+              <div class="flex items-center border border-hairline rounded-sm">
+                <button type="button" class="px-2.5 py-1 text-body hover:bg-canvas-soft-2" onclick="adjustCount('kangaroo', -1)">-</button>
+                <span id="kangaroo-count" class="px-3 py-1 text-sm font-mono font-medium">0</span>
+                <button type="button" class="px-2.5 py-1 text-body hover:bg-canvas-soft-2" onclick="adjustCount('kangaroo', 1)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Alligator -->
+          <div class="flex items-center justify-between py-3">
+            <div>
+              <p class="text-sm font-medium text-ink">Alligator Feeding Experience</p>
+              <p class="text-xs text-mute mt-0.5">Allapattah Swamp alligator feed token</p>
+            </div>
+            <div class="flex items-center space-x-3">
+              <span class="text-sm font-mono text-body">$10.00</span>
+              <div class="flex items-center border border-hairline rounded-sm">
+                <button type="button" class="px-2.5 py-1 text-body hover:bg-canvas-soft-2" onclick="adjustCount('alligator', -1)">-</button>
+                <span id="alligator-count" class="px-3 py-1 text-sm font-mono font-medium">0</span>
+                <button type="button" class="px-2.5 py-1 text-body hover:bg-canvas-soft-2" onclick="adjustCount('alligator', 1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact details -->
+      <div class="p-5 bg-canvas rounded-md border border-hairline shadow-level-2 space-y-4">
+        <h3 class="text-xs font-mono uppercase text-body tracking-wider">4. Contact & Attendee Information</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="space-y-1">
+            <label for="checkout-name" class="block text-xs text-body font-medium">Full Name</label>
+            <input type="text" id="checkout-name" required placeholder="John Doe" class="w-full h-10 px-3 bg-canvas border border-hairline rounded-sm text-sm focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary font-sans" />
+          </div>
+          <div class="space-y-1">
+            <label for="checkout-email" class="block text-xs text-body font-medium">Email Address</label>
+            <input type="email" id="checkout-email" required placeholder="johndoe@example.com" class="w-full h-10 px-3 bg-canvas border border-hairline rounded-sm text-sm focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary font-sans" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary (ex-cart-drawer layout) -->
+      <div id="booking-summary-box" class="p-5 bg-canvas rounded-md border border-hairline shadow-level-3 space-y-3 hidden">
+        <span class="text-xs font-mono uppercase text-body tracking-wider block">Booking Summary</span>
+        <div class="text-sm text-body space-y-1 divide-y divide-hairline" id="summary-items">
+          <!-- Items will be injected via JS -->
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Success View (confirmation state) -->
+    <div class="hidden flex-1 overflow-y-auto p-8 space-y-6 text-center bg-canvas-soft-2" id="modal-success-view">
+      <div class="w-16 h-16 bg-success/10 text-success rounded-full flex items-center justify-center mx-auto border border-success/30 shadow-sm animate-pulse">
+        <svg class="w-8 h-8 text-link" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+        </svg>
+      </div>
+
+      <div class="space-y-2">
+        <h3 class="display-sm text-ink text-2xl font-bold tracking-tight">Booking confirmed.</h3>
+        <p class="text-sm text-body max-w-md mx-auto">Get ready for your hands-on animal adventure in Panama City Beach! We've sent your tickets and details to your email address.</p>
+      </div>
+
+      <!-- Ticket Receipt Card (pricing-card structure) -->
+      <div class="max-w-md mx-auto bg-canvas border border-hairline rounded-lg shadow-level-4 p-6 text-left space-y-4">
+        <div class="flex justify-between items-start border-b border-hairline pb-4">
+          <div>
+            <span class="text-[10px] font-mono uppercase tracking-wider text-mute block">Confirmation Code</span>
+            <span id="success-code" class="text-lg font-mono font-bold text-ink">ZW-818-9382</span>
+          </div>
+          <div class="text-right">
+            <span class="text-[10px] font-mono uppercase tracking-wider text-mute block">Visit Date</span>
+            <span id="success-date" class="text-sm font-medium text-body">July 28, 2026</span>
+          </div>
+        </div>
+
+        <div class="space-y-2 text-sm text-body divide-y divide-hairline max-h-48 overflow-y-auto pr-1" id="success-summary-items">
+          <!-- Items injected here -->
+        </div>
+
+        <div class="flex justify-between items-center pt-3 border-t border-hairline font-bold text-ink text-lg">
+          <span>Grand Total</span>
+          <span id="success-grand-total" class="font-mono">$0.00</span>
+        </div>
+
+        <!-- Fake Barcode SVG -->
+        <div class="pt-4 border-t border-hairline flex flex-col items-center space-y-2">
+          <svg class="w-full h-12 text-ink max-w-[250px]" viewBox="0 0 100 20" xmlns="http://www.w3.org/2000/svg">
+            <line x1="2" y1="0" x2="2" y2="20" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="6" y1="0" x2="6" y2="20" stroke="currentColor" stroke-width="1"/>
+            <line x1="8" y1="0" x2="8" y2="20" stroke="currentColor" stroke-width="3"/>
+            <line x1="13" y1="0" x2="13" y2="20" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="16" y1="0" x2="16" y2="20" stroke="currentColor" stroke-width="1"/>
+            <line x1="20" y1="0" x2="20" y2="20" stroke="currentColor" stroke-width="4"/>
+            <line x1="26" y1="0" x2="26" y2="20" stroke="currentColor" stroke-width="1"/>
+            <line x1="28" y1="0" x2="28" y2="20" stroke="currentColor" stroke-width="2"/>
+            <line x1="32" y1="0" x2="32" y2="20" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="35" y1="0" x2="35" y2="20" stroke="currentColor" stroke-width="3.5"/>
+            <line x1="41" y1="0" x2="41" y2="20" stroke="currentColor" stroke-width="1"/>
+            <line x1="44" y1="0" x2="44" y2="20" stroke="currentColor" stroke-width="2"/>
+            <line x1="48" y1="0" x2="48" y2="20" stroke="currentColor" stroke-width="4"/>
+            <line x1="54" y1="0" x2="54" y2="20" stroke="currentColor" stroke-width="1"/>
+            <line x1="56" y1="0" x2="56" y2="20" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="60" y1="0" x2="60" y2="20" stroke="currentColor" stroke-width="3"/>
+            <line x1="65" y1="0" x2="65" y2="20" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="68" y1="0" x2="68" y2="20" stroke="currentColor" stroke-width="1"/>
+            <line x1="72" y1="0" x2="72" y2="20" stroke="currentColor" stroke-width="4"/>
+            <line x1="78" y1="0" x2="78" y2="20" stroke="currentColor" stroke-width="1"/>
+            <line x1="81" y1="0" x2="81" y2="20" stroke="currentColor" stroke-width="2"/>
+            <line x1="85" y1="0" x2="85" y2="20" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="88" y1="0" x2="88" y2="20" stroke="currentColor" stroke-width="3.5"/>
+            <line x1="94" y1="0" x2="94" y2="20" stroke="currentColor" stroke-width="1"/>
+            <line x1="97" y1="0" x2="97" y2="20" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          <span class="text-[10px] font-mono text-mute">ZW-202607-PCBEACH</span>
+        </div>
+      </div>
+
+      <div class="pt-4 max-w-md mx-auto">
+        <button id="close-success-btn" class="w-full h-12 bg-primary text-on-primary hover:bg-primary/95 text-sm font-semibold rounded-pill shadow-sm transition-transform duration-200 hover:scale-[1.02]">
+          Back to Homepage
+        </button>
+      </div>
+    </div>
+
+    <!-- Footer checkout bar -->
+    <div class="p-6 border-t border-hairline bg-canvas flex flex-col md:flex-row md:items-center md:justify-between gap-4" id="modal-footer-bar">
+      <div class="flex items-baseline space-x-2">
+        <span class="text-xs font-mono uppercase text-mute tracking-wider">Total:</span>
+        <span id="grand-total-display" class="text-2xl font-mono font-bold text-ink">$0.00</span>
+      </div>
+      <button id="submit-booking" type="button" class="h-12 bg-primary text-on-primary hover:bg-primary/90 text-sm font-semibold px-8 rounded-pill transition-transform duration-200 hover:scale-[1.02] shadow-sm disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+        Pay & Confirm Booking
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<script is:inline>
+  // Simple global-accessible variables for pricing
+  const PRICING = {
+    adult: 25.95,
+    child: 19.95,
+    senior: 22.95,
+    sloth: 45.00,
+    crow: 25.00,
+    capybara: 45.00,
+    kangaroo: 45.00,
+    alligator: 10.00
+  };
+
+  const NAMES = {
+    adult: "Adult Admission",
+    child: "Child Admission",
+    senior: "Senior Admission",
+    sloth: "Sloth Experience Add-on",
+    crow: "Crow Painting Experience Add-on",
+    capybara: "Capybara Experience Add-on",
+    kangaroo: "Kangaroo Experience Add-on",
+    alligator: "Alligator Feeding Token"
+  };
+
+  const basket = {
+    adult: 0,
+    child: 0,
+    senior: 0,
+    sloth: 0,
+    crow: 0,
+    capybara: 0,
+    kangaroo: 0,
+    alligator: 0
+  };
+
+  function adjustCount(item, amount) {
+    const newCount = basket[item] + amount;
+    if (newCount < 0) return;
+    
+    // Max ticket limit
+    if (newCount > 20) return;
+    
+    basket[item] = newCount;
+    
+    // Update count display
+    const counterElement = document.getElementById(`${item}-count`);
+    if (counterElement) {
+      counterElement.innerText = newCount;
+    }
+    
+    recalculate();
+  }
+
+  function recalculate() {
+    let total = 0;
+    let ticketCount = basket.adult + basket.child + basket.senior;
+    let itemsHtml = '';
+    
+    Object.keys(basket).forEach(key => {
+      const qty = basket[key];
+      if (qty > 0) {
+        const price = PRICING[key];
+        const lineTotal = qty * price;
+        total += lineTotal;
+        
+        itemsHtml += `
+          <div class="flex justify-between items-center py-1.5 text-xs text-body font-mono">
+            <span>${NAMES[key]} x ${qty}</span>
+            <span>$${lineTotal.toFixed(2)}</span>
+          </div>
+        `;
+      }
+    });
+    
+    // Update total display
+    document.getElementById('grand-total-display').innerText = `$${total.toFixed(2)}`;
+    
+    // Update summary box
+    const summaryBox = document.getElementById('booking-summary-box');
+    const summaryItems = document.getElementById('summary-items');
+    if (total > 0) {
+      summaryBox.classList.remove('hidden');
+      summaryItems.innerHTML = itemsHtml;
+    } else {
+      summaryBox.classList.add('hidden');
+      summaryItems.innerHTML = '';
+    }
+    
+    // Enable/disable pay button
+    const payBtn = document.getElementById('submit-booking');
+    const name = document.getElementById('checkout-name').value.trim();
+    const email = document.getElementById('checkout-email').value.trim();
+    const date = document.getElementById('visit-date').value;
+    
+    // Require at least 1 general admission ticket AND date/contact filled out
+    const hasTickets = ticketCount > 0;
+    const isContactFilled = name !== '' && email !== '' && date !== '';
+    
+    payBtn.disabled = !(hasTickets && isContactFilled);
+  }
+
+  // Hook validation elements to trigger recalculate and validate checkout button
+  document.addEventListener('DOMContentLoaded', () => {
+    const dateInput = document.getElementById('visit-date');
+    const nameInput = document.getElementById('checkout-name');
+    const emailInput = document.getElementById('checkout-email');
+    
+    // Set minimum date to today
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.min = today;
+    
+    [dateInput, nameInput, emailInput].forEach(el => {
+      el.addEventListener('input', recalculate);
+    });
+    
+    // Set up close actions
+    const modal = document.getElementById('ticket-modal');
+    const modalContent = document.getElementById('ticket-modal-content');
+    
+    function closeModal() {
+      modalContent.classList.remove('scale-100', 'opacity-100');
+      modalContent.classList.add('scale-95', 'opacity-0');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+      }, 300);
+    }
+    
+    document.getElementById('close-ticket-modal').addEventListener('click', closeModal);
+    document.getElementById('close-success-btn').addEventListener('click', () => {
+      closeModal();
+      // Reset form
+      resetBookingForm();
+    });
+    
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        closeModal();
+      }
+    });
+    
+    // Submit booking handler
+    document.getElementById('submit-booking').addEventListener('click', () => {
+      // Simulate booking submission
+      const dateVal = document.getElementById('visit-date').value;
+      const formattedDate = new Date(dateVal + 'T00:00:00').toLocaleDateString('en-US', {
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric'
+      });
+      
+      const randomCode = 'ZW-' + Math.floor(100 + Math.random() * 900) + '-' + Math.floor(1000 + Math.random() * 9000);
+      
+      // Inject receipt details
+      document.getElementById('success-code').innerText = randomCode;
+      document.getElementById('success-date').innerText = formattedDate;
+      
+      let successHtml = '';
+      let total = 0;
+      Object.keys(basket).forEach(key => {
+        const qty = basket[key];
+        if (qty > 0) {
+          const price = PRICING[key];
+          const lineTotal = qty * price;
+          total += lineTotal;
+          successHtml += `
+            <div class="flex justify-between items-center py-2 text-xs">
+              <span class="font-medium text-body">${NAMES[key]} <span class="font-mono text-mute">x${qty}</span></span>
+              <span class="font-mono text-ink">$${lineTotal.toFixed(2)}</span>
+            </div>
+          `;
+        }
+      });
+      
+      document.getElementById('success-summary-items').innerHTML = successHtml;
+      document.getElementById('success-grand-total').innerText = `$${total.toFixed(2)}`;
+      
+      // Swap views
+      document.getElementById('modal-form-view').classList.add('hidden');
+      document.getElementById('modal-footer-bar').classList.add('hidden');
+      document.getElementById('modal-success-view').classList.remove('hidden');
+    });
+  });
+
+  function resetBookingForm() {
+    // Reset quantities
+    Object.keys(basket).forEach(key => {
+      basket[key] = 0;
+      const counter = document.getElementById(`${key}-count`);
+      if (counter) counter.innerText = '0';
+    });
+    
+    // Clear fields
+    document.getElementById('checkout-name').value = '';
+    document.getElementById('checkout-email').value = '';
+    document.getElementById('visit-date').value = '';
+    
+    // Recalculate
+    recalculate();
+    
+    // Reset views
+    document.getElementById('modal-form-view').classList.remove('hidden');
+    document.getElementById('modal-footer-bar').classList.remove('hidden');
+    document.getElementById('modal-success-view').classList.add('hidden');
+  }
+
+  // Globally open modal function
+  window.openTicketModal = function() {
+    const modal = document.getElementById('ticket-modal');
+    const modalContent = document.getElementById('ticket-modal-content');
+    
+    document.body.classList.add('overflow-hidden');
+    modal.classList.remove('hidden');
+    
+    // Force DOM repaint
+    setTimeout(() => {
+      modalContent.classList.remove('scale-95', 'opacity-0');
+      modalContent.classList.add('scale-100', 'opacity-100');
+    }, 10);
+  };
+</script>
